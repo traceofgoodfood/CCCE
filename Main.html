@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>好食跡</title>
+    <meta name="description" content="遊戲介紹網站範本，包含主頁、介紹影片、遊玩介紹（戰鬥、料理、補給）、故事、圖鑑（食材、料理、怪物）五個區塊。大地色偏藍灰色調，影片與圖鑑項目可點擊放大檢視。">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <a href="#home">主頁</a><a href="#video">介紹</a><a href="#play">遊玩</a><a href="#story">故事</a><a href="#dex">圖鑑</a>
+</nav>
+
+<!-- 主頁：背景圖在下面第一行 <img class="bg">，直接改 src 即可 -->
+<section id="home">
+    <img class="bg" src="assets/hero.jpg" alt="">
+    <h1>好食跡</h1>
+    <p>尋回失落的味道，品嚐生命的意義。</p>
+    <a class="cta" href="#video">遊玩介紹</a>
+</section>
+
+<section id="video"><div class="inner">
+    <h2>影片</h2>
+    <!-- ▼ 介紹影片：把 src 改成你的影片檔名 -->
+    <div class="vbox">
+        <video src="assets/videos/intro.mp4" controls playsinline></video>
+    </div>
+</div></section>
+
+<section id="play"><div class="inner">
+    <h2>遊玩</h2>
+    <p class="hint">點擊任一區塊可放大觀看影片</p>
+    <div class="cards">
+
+        <!-- ▼ 戰鬥：把 src 改成你的影片檔名（約10秒） -->
+        <div class="card">
+            <div class="vbox"><video src="assets/videos/battle.mp4" autoplay muted loop playsinline></video></div>
+            <div class="t"><h3>戰鬥</h3><p>掌握時機，閃避與反擊。</p></div>
+        </div>
+
+        <!-- ▼ 料理 -->
+        <div class="card">
+            <div class="vbox"><video src="assets/videos/cooking.mp4" autoplay muted loop playsinline></video></div>
+            <div class="t"><h3>料理</h3><p>組合食材，烹調強力料理。</p></div>
+        </div>
+
+        <!-- ▼ 補給 -->
+        <div class="card">
+            <div class="vbox"><video src="assets/videos/supply.mp4" autoplay muted loop playsinline></video></div>
+            <div class="t"><h3>補給</h3><p>提升能力，補充所需物資。</p></div>
+        </div>
+
+    </div>
+</div></section>
+
+<section id="story">
+    <img class="bg" src="assets/hero.jpg" alt="">
+    <div class="inner">
+        <h2>故事</h2>
+        <div class="sbox a"><p>主角循著爺爺留下的地圖與採集帳本，意外進入古代地下培育設施，卻因誤食「縮味鬼傘」而縮小身體、變成黑影。為了恢復原貌，他必須探索地下世界、狩獵變異食材，並透過料理獲取力量，尋找傳說中的「初始之湯」。</p></div>
+        <div class="sbox b"><p>隨著探索深入，主角逐漸揭開古代文明培育技術的秘密，理解變異食材的來源與生命的意義。從最初為了生存而狩獵，到學會珍惜食材、理解取用與照顧，主角也開始重新思考食物與生命之間的關係。</p></div>
+    </div></section>
+
+<section id="dex"><div class="inner">
+    <h2>圖鑑</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+</div></section>
+
+<footer>© 好食跡</footer>
+
+<div class="modal" id="modal"><div class="mbox"><button class="x" id="close">×</button><div id="mcontent"></div></div></div>
+
+<script src="main.js"></script>
+</body>
+</html>
