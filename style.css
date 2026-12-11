@@ -1,0 +1,304 @@
+/* =====================================================
+   好食跡 遊戲介紹網站 — style.css
+   目錄
+   1. 變數（配色 / 尺寸）
+   2. 基本設定
+   3. 導覽列
+   4. 共用元件（標題、區塊、按鈕、影片框）
+   5. 主頁 #home
+   6. 介紹影片 #video
+   7. 遊玩介紹 #play
+   8. 故事 #story
+   9. 圖鑑 #dex
+   10. 放大視窗 modal
+   11. 頁尾
+   12. 手機版調整
+   ===================================================== */
+
+
+/* ========== 1. 變數：想改配色只需要改這裡 ========== */
+:root{
+    /* 大地色 + 藍灰色調 */
+    --sand:  #e4dccf;   /* 沙色：遊玩介紹區底色 */
+    --clay:  #b59a82;   /* 陶土：裝飾線、圖鑑底線 */
+    --slate: #5f7280;   /* 藍灰：介紹影片區底色 */
+    --deep:  #2e3a44;   /* 深藍灰：導覽列、故事區、頁尾 */
+    --mist:  #a8b8c0;   /* 霧藍：圖鑑區底色 */
+    --moss:  #8c9078;   /* 苔綠：備用色 */
+    --ink:   #26303a;   /* 文字顏色 */
+    --paper: #f4efe7;   /* 卡片底色 */
+
+    --nav-h: 52px;      /* 導覽列高度（主頁滿版會用到） */
+    --radius: 12px;     /* 通用圓角 */
+}
+
+
+/* ========== 2. 基本設定 ========== */
+*{ box-sizing:border-box; }
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:var(--nav-h);   /* 點導覽跳轉時，不被導覽列擋住 */
+}
+
+body{
+    margin:0;
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    line-height:1.7;
+}
+
+
+/* ========== 3. 導覽列 ========== */
+nav{
+    position:sticky; top:0; z-index:20;
+    display:flex; justify-content:center; flex-wrap:wrap; gap:4px;
+    min-height:var(--nav-h);
+    padding:8px;
+    background:var(--deep);
+}
+nav a{
+    color:var(--sand);
+    text-decoration:none;
+    padding:6px 16px;
+    border-radius:20px;
+    font-size:15px;
+}
+nav a:hover{ background:var(--slate); }
+
+
+/* ========== 4. 共用元件 ========== */
+
+/* 每個大區塊的上下間距 */
+section{ padding:72px 6vw; }
+
+/* 內容置中、限制最大寬度 */
+.inner{ max-width:1080px; margin:auto; }
+
+/* 區塊大標題（下方有一條短線） */
+h2{ margin:0 0 28px; font-size:30px; letter-spacing:4px; }
+h2::after{
+    content:""; display:block;
+    width:56px; height:4px; margin-top:8px;
+    background:currentColor; opacity:.5;
+}
+
+.hint{ font-size:13px; opacity:.7; }
+
+/* 白邊框白字按鈕（主頁「遊玩介紹」） */
+.cta{
+    color:#fff;
+    border:2px solid #fff;
+    background:transparent;
+    padding:12px 44px;
+    font-size:20px; letter-spacing:6px;
+    text-decoration:none; cursor:pointer;
+    transition:.2s;
+}
+.cta:hover{ background:#fff; color:var(--deep); }
+
+/* 影片框（16:9），沒有影片時顯示提示文字 */
+.vbox{
+    position:relative;
+    aspect-ratio:16/9;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    border-radius:10px;
+    background:var(--deep);
+    color:var(--mist); font-size:14px; text-align:center;
+}
+.vbox video{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+}
+
+
+/* 背景圖（HTML 裡的 <img class="bg">，主頁與故事共用）：第1層 */
+.bg{
+    position:absolute; inset:0; z-index:-2;
+    width:100%; height:100%;
+    object-fit:cover;            /* 圖片填滿 */
+    object-position:center;      /* 取景位置：left / right / top / bottom */
+}
+
+
+/* ========== 5. 主頁 #home（滿版背景圖 + 圖層） ==========
+   圖層由下到上：
+   第1層  背景圖      → index.html 的 <img class="bg">
+   第2層  暗色遮罩    → #home::after （z-index:-1）
+   第3層  文字+按鈕   → #home 的內容（z-index:1）
+   換圖：到 index.html 改 <img class="bg" src="..."> 的 src */
+#home{
+    position:relative;
+    isolation:isolate;                 /* 讓圖層只在本區塊內排列，不影響其他區塊 */
+    width:100%;
+    min-height:calc(100vh - var(--nav-h));
+
+    display:flex; flex-direction:column;
+    justify-content:flex-end; align-items:center;
+    padding-bottom:12vh;
+    color:#fff; text-align:center;
+}
+#home::after{                         /* 第2層：遮罩（只暗化下半部，讓文字清楚） */
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(180deg, rgba(46,58,68,.15), rgba(46,58,68,.78));
+}
+#home > *:not(.bg){ position:relative; z-index:1; }   /* 第3層：標題、標語、按鈕 */
+#home h1{ font-size:clamp(36px,8vw,76px); margin:0 0 6px; letter-spacing:8px; }
+#home p { margin:0 0 40px; opacity:.85; }
+
+
+/* ========== 6. 介紹影片 #video ========== */
+#video{ background:var(--slate); color:#f1ece4; }
+
+
+/* ========== 7. 遊玩介紹 #play（戰鬥 / 料理 / 補給） ========== */
+#play{ background:var(--sand); }
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:22px;
+}
+.card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    overflow:hidden; cursor:pointer;
+    box-shadow:0 4px 14px rgba(46,58,68,.15);
+    transition:.2s;
+}
+.card:hover{ transform:translateY(-4px); }
+.card .t{ padding:14px 18px; }
+.card h3{ margin:0; color:var(--slate); }
+.card p { margin:4px 0 0; font-size:14px; }
+
+
+/* ========== 8. 故事 #story（整區背景圖 + 兩大文字區） ==========
+   圖層由下到上：
+   第1層  背景圖      → index.html 的 <img class="bg">
+   第2層  暗色遮罩    → #story::after （z-index:-1）
+   第3層  標題與兩個文字區（z-index:1）
+   換圖：到 index.html 改 <img class="bg" src="..."> 的 src */
+#story{
+    position:relative;
+    isolation:isolate;
+    color:#f1ece4;
+    background:var(--deep);            /* 圖片載入前的底色 */
+}
+#story::after{                        /* 第2層：遮罩 */
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:rgba(46,58,68,.72);
+}
+#story .inner{ position:relative; z-index:1; }   /* 第3層：內容 */
+
+/* 兩個大文字區：半透明深色底，浮在背景圖上 */
+.sbox{
+    display:flex; align-items:center;
+    min-height:280px;
+    padding:56px 36px; margin-bottom:28px;
+    border-radius:var(--radius);
+    background:rgba(30,38,46,.55);
+    backdrop-filter:blur(3px);
+    color:#fff;
+}
+.sbox p{ max-width:640px; margin:0; font-size:32px; text-shadow:0 10px 6px rgba(0,0,0,.5); }
+.sbox.b{ justify-content:flex-end; }   /* 第二段靠右 */
+
+
+/* ========== 9. 圖鑑 #dex（食材 / 料理 / 怪物） ========== */
+#dex{ background:var(--mist); }
+
+/* 分頁按鈕 */
+.tabs{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+.tabs button{
+    padding:8px 26px;
+    border:2px solid var(--deep); border-radius:24px;
+    background:transparent; color:var(--deep);
+    font-size:16px; cursor:pointer;
+}
+.tabs button.on{ background:var(--deep); color:var(--sand); }
+
+/* 項目格狀排列 */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:16px;
+}
+.item{
+    padding:16px 8px;
+    border-bottom:4px solid var(--clay);
+    border-radius:10px;
+    background:var(--paper);
+    text-align:center; cursor:pointer;
+    transition:.2s;
+}
+.item:hover{ transform:translateY(-3px); }
+.item .pic{
+    display:flex; align-items:center; justify-content:center;
+    height:90px; margin-bottom:8px;
+    border-radius:8px; overflow:hidden;
+    background:var(--sand);
+    font-size:46px;
+}
+.pic img{ width:100%; height:100%; object-fit:cover; }
+
+
+/* ========== 10. 放大視窗 modal（影片 / 圖鑑共用） ========== */
+.modal{
+    position:fixed; inset:0; z-index:50;
+    display:none; align-items:center; justify-content:center;
+    padding:20px;
+    background:rgba(30,38,46,.88);
+}
+.modal.open{ display:flex; }
+
+.mbox{
+    position:relative;
+    width:100%; max-width:860px; max-height:92vh;
+    overflow:auto;
+    border-radius:14px;
+    background:var(--paper);
+}
+.mbox .body{ padding:20px 26px; }
+.mbox .big{
+    display:flex; align-items:center; justify-content:center;
+    aspect-ratio:16/9;
+    background:var(--deep);
+    font-size:110px;
+}
+.mbox .big img,
+.mbox .big video{ width:100%; height:100%; object-fit:contain; }
+
+/* 關閉按鈕 */
+.x{
+    position:absolute; top:10px; right:12px; z-index:2;
+    width:36px; height:36px;
+    border:0; border-radius:50%;
+    background:var(--deep); color:#fff;
+    font-size:20px; cursor:pointer;
+}
+
+/* 圖鑑資料欄（產地、稀有度…） */
+dl{ display:grid; grid-template-columns:auto 1fr; gap:4px 16px; margin:10px 0 0; }
+dt{ color:var(--slate); font-weight:700; }
+dd{ margin:0; }
+
+
+/* ========== 11. 頁尾 ========== */
+footer{
+    padding:24px;
+    background:var(--deep); color:var(--mist);
+    text-align:center; font-size:13px;
+}
+
+
+/* ========== 12. 手機版調整 ========== */
+@media (max-width:600px){
+    section{ padding:48px 5vw; }
+    h2{ font-size:24px; }
+    .sbox{ padding:36px 22px; }
+    .sbox p{ font-size:16px; }
+    .cta{ padding:10px 32px; font-size:18px; }
+}
