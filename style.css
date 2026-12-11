@@ -117,10 +117,11 @@ h2::after{
 
 /* 背景圖（HTML 裡的 <img class="bg">，主頁與故事共用）：第1層 */
 .bg{
-    position:absolute; inset:0; z-index:-2;
+    position:absolute; inset:0; z-index:0;
     width:100%; height:100%;
-    object-fit:cover;            /* 圖片填滿 */
-    object-position:center;      /* 取景位置：left / right / top / bottom */
+    object-fit:cover;
+    object-position:center;
+    pointer-events:none;         /* 避免圖片擋住手指滑動或點擊 */
 }
 
 
@@ -132,20 +133,23 @@ h2::after{
    換圖：到 index.html 改 <img class="bg" src="..."> 的 src */
 #home{
     position:relative;
-    isolation:isolate;                 /* 讓圖層只在本區塊內排列，不影響其他區塊 */
+    overflow:hidden;
     width:100%;
     min-height:calc(100vh - var(--nav-h));
+    min-height:calc(100svh - var(--nav-h)); /* 修正手機瀏覽器網址列造成的高度跑版 */
+    background:var(--deep);                 /* 圖片載入前的底色 */
 
     display:flex; flex-direction:column;
     justify-content:flex-end; align-items:center;
     padding-bottom:12vh;
     color:#fff; text-align:center;
 }
-#home::after{                         /* 第2層：遮罩（只暗化下半部，讓文字清楚） */
-    content:""; position:absolute; inset:0; z-index:-1;
+#home::after{                         /* 第2層：遮罩 */
+    content:""; position:absolute; inset:0; z-index:1;
     background:linear-gradient(180deg, rgba(46,58,68,.15), rgba(46,58,68,.78));
+    pointer-events:none;
 }
-#home > *:not(.bg){ position:relative; z-index:1; }   /* 第3層：標題、標語、按鈕 */
+#home > *:not(.bg){ position:relative; z-index:2; }   /* 第3層：標題、標語、按鈕 */
 #home h1{ font-size:clamp(36px,8vw,76px); margin:0 0 6px; letter-spacing:8px; }
 #home p { margin:0 0 40px; opacity:.85; }
 
@@ -183,17 +187,16 @@ h2::after{
    換圖：到 index.html 改 <img class="bg" src="..."> 的 src */
 #story{
     position:relative;
-    isolation:isolate;
+    overflow:hidden;
     color:#f1ece4;
     background:var(--deep);            /* 圖片載入前的底色 */
 }
 #story::after{                        /* 第2層：遮罩 */
-    content:""; position:absolute; inset:0; z-index:-1;
+    content:""; position:absolute; inset:0; z-index:1;
     background:rgba(46,58,68,.72);
+    pointer-events:none;
 }
-#story .inner{ position:relative; z-index:1; }   /* 第3層：內容 */
-
-/* 兩個大文字區：半透明深色底，浮在背景圖上 */
+#story .inner{ position:relative; z-index:2; }   /* 第3層：內容 */
 .sbox{
     display:flex; align-items:center;
     min-height:280px;
